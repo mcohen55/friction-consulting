@@ -10,7 +10,7 @@
     "test": "node --test lib/*.test.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
