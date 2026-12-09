@@ -12,7 +12,7 @@ imageAlt: Illustration of a damaged cable vessel and alternative schedule paths 
 glance:
   problem: A damaged cable vessel left remaining operations without a feasible plan.
   done: Analysis of schedule, permit, vessel, crew, and cost constraints to build contingency options.
-  result: Recommendations adopted by project management.
+  result: Recommendations adopted by project management after 45+ days of analysis.
 tools: [Microsoft Project, Spreadsheet constraint tracking, Scenario analysis, Dependency analysis, Cross-functional coordination, Decision support]
 takeaway: When a plan falls apart, laying out every constraint side by side turns guesswork into options leadership can approve.
 ---
@@ -29,7 +29,7 @@ The analysis covered schedule dependencies, permit start and end windows, vessel
 
 Constraints were tracked in spreadsheets and schedule alternatives modeled in Microsoft Project. An alternative vessel was evaluated, and specialist input informed estimates for additional transit fuel, visa fees, cable transfer, and other scenario expenses.
 
-The analysis continued for weeks, with recommendations revised as availability, repair possibilities, and operating constraints changed.
+The analysis continued for more than 45 days, with recommendations revised as availability, repair possibilities, and operating constraints changed.
 
 ## The result
 

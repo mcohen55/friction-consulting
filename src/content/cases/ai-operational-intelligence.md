@@ -12,7 +12,7 @@ imageAlt: Illustration of scattered email threads passing through a Copilot work
 glance:
   problem: Issue history was scattered across long email threads and project records.
   done: A Microsoft Copilot workflow that reconstructs each issue's history, decisions, and dependencies.
-  result: A clear picture of every issue, assembled quickly and checked against the source records.
+  result: "Issue research: about 1–3 hours → 5–10 minutes"
 doneLabel: What was built
 tools: [Microsoft Copilot, Prompt design, Source validation, Dependency analysis, Issue prioritization]
 takeaway: If your team spends hours digging through email to understand what's going on, an AI workflow can assemble that context in minutes, with a person still checking it.
@@ -32,4 +32,6 @@ Every finding was validated against the source records before anyone acted on it
 
 ## The result
 
-Fragmented correspondence became a clear picture of each issue: what had happened, what was still open, and who needed to act. Context that used to take real effort to piece together from email could be reviewed quickly, with every finding checked against the sources.
+Fragmented correspondence became a clear picture of each issue: what had happened, what was still open, and who needed to act. Reconstructing an issue's context dropped from about one to three hours to about five to ten minutes, with every finding still checked against the sources.
+
+Time figures are working estimates, not formal measurements.
