@@ -1,0 +1,91 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/fraunces/600.css';
+
+:root {
+  --bg: #F9F7F2;
+  --surface: #FFFFFF;
+  --tint: #F1ECE2;
+  --placeholder: #ECE6DA;
+  --border: #E4DFD4;
+  --border-strong: #CFC8BA;
+  --ink: #1A1A1B;
+  --text: #1A1A1B;
+  --muted: #55534E;
+  --on-dark: #F9F7F2;
+  --on-dark-2: #CFCAC0;
+  --orange: #FF9800;
+  --link: #A84E00;
+  --link-hover: #7E3A00;
+  --band-ink: #3A2A10;
+  --font-heading: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --container: 1200px;
+  --gutter: 32px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--link); text-underline-offset: 3px; }
+a:hover { color: var(--link-hover); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.dark :focus-visible, .band :focus-visible { outline-color: currentColor; }
+::selection { background: #FFD699; color: var(--ink); }
+
+.container { max-width: var(--container); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+@media (max-width: 600px) { :root { --gutter: 20px; } }
+
+.skip-link { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: #fff; padding: 10px 16px; z-index: 10; }
+.skip-link:focus, .skip-link:hover { left: 8px; color: #fff; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--link); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; border: 1.5px solid var(--ink); transition: background-color .15s ease-out, color .15s ease-out; }
+.btn-primary { background: var(--ink); color: var(--on-dark); }
+.btn-primary:hover { background: #333336; color: var(--on-dark); }
+.btn-secondary { background: transparent; color: var(--ink); }
+.btn-secondary:hover { background: var(--ink); color: var(--on-dark); }
+.btn[disabled] { opacity: .6; cursor: progress; }
+
+.section { padding-top: 96px; padding-bottom: 96px; }
+@media (max-width: 720px) { .section { padding-top: 64px; padding-bottom: 64px; } }
+.h2 { font-size: clamp(30px, 4vw, 40px); line-height: 1.15; letter-spacing: -0.01em; }
+
+/* forms */
+.form { background: var(--surface); border: 1px solid var(--border); padding: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.form .full { grid-column: 1 / -1; }
+@media (max-width: 640px) { .form { grid-template-columns: 1fr; padding: 24px 20px; } }
+.form label.lbl { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.form .opt { font-weight: 400; color: var(--muted); }
+.form .req { color: var(--link); }
+.form input[type=text], .form input[type=email], .form input[type=tel], .form input[type=url], .form select, .form textarea {
+  width: 100%; min-height: 48px; padding: 10px 14px; border: 1.5px solid var(--border-strong); border-radius: 0; background: #fff; font: inherit; font-size: 16px; color: var(--ink);
+}
+.form textarea { min-height: 150px; resize: vertical; }
+.form input:focus-visible, .form select:focus-visible, .form textarea:focus-visible { outline: 2px solid var(--ink); outline-offset: 0; border-color: var(--ink); }
+.form .check { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
+.form .check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--ink); flex: none; }
+.form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form .status { font-size: 15px; }
+.form .status.error { color: #A3261B; font-weight: 600; }
+.form-done { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--orange); padding: 32px; }
+.form-done h2 { font-size: 28px; margin-bottom: 10px; }

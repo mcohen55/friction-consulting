@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /recommend
+Disallow: /api/
+Sitemap: https://www.frictionconsulting.com/sitemap-index.xml

@@ -1,0 +1,126 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CaseCard from '../components/CaseCard.astro';
+import CaseImage from '../components/CaseImage.astro';
+import Quote from '../components/Quote.astro';
+import { site, steps, problems, credentials } from '../data/site';
+
+const featured = (await getCollection('cases', (c) => c.data.featured)).sort((a, b) => a.data.order - b.data.order);
+const quotes = (await getCollection('recommendations')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+---
+<Base title="Friction Consulting | Find the Friction. Fix the Process." description={site.description}>
+  <section class="container hero">
+    <h1>Find the Friction. <span>Fix the Process.</span></h1>
+    <p class="lede">{site.description}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/contact">Book a Free 30-Minute Call</a>
+      <a class="btn btn-secondary" href="/case-studies">See the Case Studies</a>
+    </div>
+  </section>
+
+  <section class="dark" id="approach" aria-labelledby="approach-h">
+    <div class="container section">
+      <h2 id="approach-h" class="h2 wide">Putting AI to work in your organization</h2>
+      <p class="intro">AI pays off when it’s built into how work actually happens, not bolted on. Every engagement follows the same four steps.</p>
+      <ol class="steps">
+        {steps.map((s, i) => (
+          <li>
+            <span class="step-n">Step {i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="problems-h">
+    <h2 id="problems-h" class="h2 wide">Your business may have outgrown the way it works.</h2>
+    <p class="intro muted">What worked when the business was smaller doesn’t always work as the business grows.</p>
+    <ul class="problems">
+      {problems.map((p, i) => (
+        <li><span class="num" aria-hidden="true">0{i + 1}</span><p>{p}</p></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="rule" aria-labelledby="cases-h">
+    <div class="container section">
+      <div class="row-head">
+        <h2 id="cases-h" class="h2">Real problems. Practical fixes.</h2>
+        <a class="all" href="/case-studies">All case studies →</a>
+      </div>
+      <div class="cases">
+        {featured.map((c) => <CaseCard entry={c} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" aria-labelledby="quotes-h">
+    <div class="container section">
+      <h2 id="quotes-h" class="h2 quotes-h">What clients and colleagues say</h2>
+      <div class="quotes">
+        {quotes.map((q) => <Quote entry={q} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="rule" aria-labelledby="lead-h">
+    <div class="container lead">
+      <div class="photo"><CaseImage file="headshot.jpg" alt="Michael S. Cohen" ratio="4 / 5" sizes="112px" position="center top" /></div>
+      <div class="lead-text">
+        <h2 id="lead-h">Led by Michael S. Cohen</h2>
+        <p class="muted">Process improvement and AI enablement across project management, international logistics, service-provider networks, and marketplace operations.</p>
+        <p class="creds">{credentials.join(' · ')}</p>
+      </div>
+      <a class="about" href={site.aboutUrl}>More about Michael →</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: 72px; padding-bottom: 96px; }
+  h1 { max-width: 980px; margin-bottom: 28px; font-size: clamp(44px, 6.4vw, 72px); line-height: 1.04; letter-spacing: -0.02em; }
+  h1 span { color: var(--link); }
+  .lede { max-width: 660px; margin-bottom: 36px; font-size: 20px; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+  .wide { max-width: 820px; margin-bottom: 16px; }
+  .intro { max-width: 680px; margin-bottom: 48px; }
+  .muted { color: var(--muted); }
+
+  .dark { background: var(--ink); color: var(--on-dark); }
+  .dark .intro { color: var(--on-dark-2); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
+  .steps li { border-top: 3px solid var(--orange); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .step-n { font-family: var(--font-heading); font-weight: 600; font-size: 20px; color: var(--orange); }
+  .steps h3 { font-size: 24px; line-height: 1.3; }
+  .steps p { color: var(--on-dark-2); font-size: 16px; }
+  @media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+
+  .problems { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .problems li { border-top: 3px solid var(--orange); background: var(--surface); padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .num { font-family: var(--font-heading); font-weight: 600; font-size: 28px; color: var(--link); }
+  @media (max-width: 1000px) { .problems { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .problems { grid-template-columns: 1fr; } }
+
+  .rule { border-top: 1px solid var(--border); }
+  .row-head { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; }
+  .all { font-weight: 600; }
+  .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  @media (max-width: 820px) { .cases { grid-template-columns: 1fr; } }
+
+  .tint { background: var(--tint); }
+  .quotes-h { margin-bottom: 40px; }
+  .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; align-items: start; }
+
+  .lead { padding-top: 56px; padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; }
+  .photo { flex: 0 0 112px; }
+  .photo :global(.frame) { border: 1px solid var(--border); }
+  .lead-text { flex: 1 1 480px; min-width: 0; }
+  .lead-text h2 { font-size: 22px; margin-bottom: 6px; }
+  .lead-text .muted { max-width: 720px; margin-bottom: 10px; }
+  .creds { font-size: 14px; color: var(--muted); }
+  .about { font-weight: 600; }
+</style>

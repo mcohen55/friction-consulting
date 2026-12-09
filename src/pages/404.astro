@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found | Friction Consulting" description="This page doesn’t exist." noindex>
+  <section class="container nf">
+    <p class="kicker">404</p>
+    <h1>This page hit some friction.</h1>
+    <p>The page you’re looking for doesn’t exist or has moved.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/">Go to the homepage</a>
+      <a class="btn btn-secondary" href="/case-studies">See the case studies</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { padding-top: 96px; padding-bottom: 120px; }
+  h1 { margin: 12px 0 16px; font-size: clamp(38px, 5vw, 56px); line-height: 1.06; }
+  .nf > p:not(.kicker) { color: var(--muted); margin-bottom: 32px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; }
+</style>

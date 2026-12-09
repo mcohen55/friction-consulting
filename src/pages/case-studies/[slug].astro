@@ -1,0 +1,107 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CaseImage from '../../components/CaseImage.astro';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('cases')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, next: all[(i + 1) % all.length] } }));
+}
+
+const { entry, next } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+const glance = [
+  ['Problem', d.glance.problem],
+  [d.doneLabel, d.glance.done],
+  ['Result', d.glance.result],
+];
+---
+<Base title={`${d.title} | Friction Consulting`} description={d.description} footer={false}>
+  <article>
+    <header class="container head">
+      <a class="back" href="/case-studies">← All case studies</a>
+      <p class="kicker">{d.kicker}</p>
+      <h1>{d.title}</h1>
+    </header>
+
+    <div class="container">
+      <div class="hero"><CaseImage file={d.image} alt={d.imageAlt} ratio="16 / 9" sizes="(max-width: 1264px) 100vw, 1136px" eager position={d.imagePosition} /></div>
+    </div>
+
+    <div class="container layout">
+      <div class="prose">
+        <Content />
+        {d.demo && (
+          <div class="demo">
+            <h2>See it in action</h2>
+            <p>{d.demo.note}</p>
+            <a class="btn btn-secondary" href={d.demo.url} target="_blank" rel="noopener">{d.demo.label}<span aria-hidden="true">&nbsp;↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        )}
+        <div class="takeaway">
+          <h2>What this means for your business</h2>
+          <p>{d.takeaway}</p>
+        </div>
+      </div>
+
+      <aside class="glance" aria-labelledby="glance-h">
+        <h2 id="glance-h">At a glance</h2>
+        <dl>
+          {glance.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+          <div><dt>Tools</dt><dd>{d.tools.join(' · ')}</dd></div>
+        </dl>
+        <a class="btn btn-primary" href="/contact">Book a Free 30-Minute Call</a>
+      </aside>
+    </div>
+  </article>
+
+  <section class="band">
+    <div class="container band-inner">
+      <h2>Recognize a version of this problem inside your organization?</h2>
+      <a class="btn btn-primary" href="/contact">Book a Free 30-Minute Call</a>
+    </div>
+  </section>
+
+  <nav class="container next" aria-label="Next case study">
+    <a href={`/case-studies/${next.id}`}>
+      <span class="kicker">Next case study →</span>
+      <span class="next-title">{next.data.title}</span>
+    </a>
+  </nav>
+</Base>
+
+<style>
+  .head { padding-top: 40px; padding-bottom: 40px; }
+  .back { font-size: 15px; font-weight: 600; text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+  .head .kicker { margin: 24px 0 12px; }
+  h1 { max-width: 900px; font-size: clamp(34px, 5vw, 52px); line-height: 1.08; letter-spacing: -0.02em; }
+  .hero :global(.frame) { border: 1px solid var(--border); }
+  .layout { padding-top: 56px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px 72px; align-items: flex-start; }
+  .prose { flex: 999 1 560px; min-width: 0; max-width: 700px; }
+  .prose :global(h2) { margin: 48px 0 14px; font-size: 28px; line-height: 1.2; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(p) { margin: 0 0 18px; }
+  .demo { margin-top: 40px; padding: 28px; background: var(--surface); border: 1px solid var(--border); }
+  .demo h2 { margin: 0 0 8px !important; font-size: 22px !important; }
+  .demo p { color: var(--muted); }
+  .takeaway { margin-top: 40px; padding: 28px; background: var(--ink); color: var(--on-dark); }
+  .takeaway h2 { margin: 0 0 10px !important; font-size: 24px !important; }
+  .takeaway p { margin: 0 !important; color: var(--on-dark-2); }
+  .glance { flex: 1 1 300px; min-width: 0; background: var(--surface); border-top: 3px solid var(--orange); padding: 24px; position: sticky; top: 24px; }
+  @media (max-width: 960px) { .glance { position: static; } }
+  .glance h2 { font-size: 20px; margin-bottom: 16px; }
+  dl { margin: 0 0 16px; }
+  dl div { padding: 12px 0; border-top: 1px solid var(--border); }
+  dt { font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--link); }
+  dd { margin: 4px 0 0; font-size: 15px; }
+  .glance .btn { width: 100%; }
+  .band { background: var(--orange); }
+  .band-inner { padding-top: 64px; padding-bottom: 64px; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; }
+  .band h2 { flex: 1 1 520px; font-size: clamp(26px, 3vw, 32px); line-height: 1.2; }
+  .next { padding-top: 40px; padding-bottom: 40px; }
+  .next a { display: inline-flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); }
+  .next-title { font-family: var(--font-heading); font-weight: 600; font-size: 22px; }
+  .next a:hover .next-title { text-decoration: underline; text-decoration-color: var(--orange); }
+</style>

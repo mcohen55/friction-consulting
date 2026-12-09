@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { entry: CollectionEntry<'recommendations'> }
+const d = Astro.props.entry.data;
+const paras = d.text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+const role = [d.jobTitle, d.company].filter(Boolean).join(', ');
+---
+<figure class="quote">
+  <blockquote>{paras.map((p) => <p>{p}</p>)}</blockquote>
+  {d.name && (
+    <figcaption>
+      {d.linkedin ? <a href={d.linkedin} rel="noopener nofollow" target="_blank">{d.name}<span class="sr-only"> on LinkedIn (opens in a new tab)</span></a> : <span class="who">{d.name}</span>}
+      {role && <span class="role">{role}</span>}
+    </figcaption>
+  )}
+</figure>
+
+<style>
+  .quote { margin: 0; background: var(--surface); border-top: 3px solid var(--orange); padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+  blockquote { margin: 0; font-size: 15px; line-height: 1.65; }
+  blockquote p + p { margin-top: 14px; }
+  figcaption { margin-top: auto; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+  figcaption a, .who { font-weight: 600; color: var(--ink); }
+  .role { color: var(--muted); }
+</style>

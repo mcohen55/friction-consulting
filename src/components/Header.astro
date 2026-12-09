@@ -1,0 +1,28 @@
+---
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const isCases = path.startsWith('/case-studies');
+---
+<header class="container site-header">
+  <a class="brand" href="/">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#1A1A1B"/><path d="M10 7h13v4h-8.5v4H21v4h-6.5v6H10z" fill="#FF9800"/></svg>
+    <span>Friction Consulting</span>
+  </a>
+  <nav aria-label="Main">
+    <a href="/case-studies" aria-current={isCases ? 'page' : undefined}>Case Studies</a>
+    <a href="/#approach">How It Works</a>
+    <a class="nav-cta" href="/contact">Book a free call</a>
+  </nav>
+</header>
+
+<style>
+  .site-header { padding-top: 22px; padding-bottom: 22px; display: flex; flex-wrap: wrap; gap: 16px 32px; justify-content: space-between; align-items: center; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--font-heading); font-weight: 600; font-size: 21px; }
+  .brand:hover { color: var(--ink); }
+  .mark { width: 32px; height: 32px; flex: none; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; font-size: 15px; font-weight: 500; }
+  nav a { color: var(--ink); text-decoration: none; }
+  nav a:not(.nav-cta):hover, nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--orange); }
+  .nav-cta { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; background: var(--ink); color: var(--on-dark) !important; font-weight: 600; }
+  .nav-cta:hover { background: #333336; }
+  @media (max-width: 520px) { nav { gap: 8px 18px; } .brand { font-size: 19px; } }
+</style>

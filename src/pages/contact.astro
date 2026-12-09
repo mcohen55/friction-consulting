@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import FormScript from '../components/FormScript.astro';
+import { site } from '../data/site';
+---
+<Base title="Book a Free 30-Minute Call | Friction Consulting" description="Tell us what’s slowing your business down. It starts with a free 30-minute call, and there’s no need to have the problem figured out first." footer={false}>
+  <section class="container wrap">
+    <div class="intro">
+      <h1>Let’s talk.</h1>
+      <p class="big">There’s no need to have the problem figured out before reaching out.</p>
+      <p class="muted">If something isn’t working — a process, a workflow, a reporting system, an operational bottleneck, or simply too much manual work — or you want to know where AI could help, that’s enough to start.</p>
+      <div class="direct">
+        <div><p class="kicker">Location</p><p>Based in Maryland. Working with organizations locally or remotely.</p></div>
+        <div><p class="kicker">Direct</p><p><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
+      </div>
+    </div>
+
+    <div class="formcol">
+      <form class="form" action="/api/contact" method="post" data-ajax data-done="contact-done">
+        <div><label class="lbl" for="name">Name <span class="req" aria-hidden="true">*</span></label><input id="name" name="name" type="text" autocomplete="name" required maxlength="120" /></div>
+        <div><label class="lbl" for="company">Company <span class="opt">(optional)</span></label><input id="company" name="company" type="text" autocomplete="organization" maxlength="160" /></div>
+        <div><label class="lbl" for="email">Email <span class="req" aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="200" /></div>
+        <div><label class="lbl" for="phone">Phone <span class="opt">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" /></div>
+        <div class="full">
+          <label class="lbl" for="topic">What’s going on?</label>
+          <select id="topic" name="topic">
+            <option value="">Choose one</option>
+            <option>Something takes too long</option>
+            <option>Information is scattered</option>
+            <option>I want to use AI in my business</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="full"><label class="lbl" for="message">Tell us what’s happening <span class="req" aria-hidden="true">*</span></label><textarea id="message" name="message" rows="5" required maxlength="5000"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
+        <div class="full actions">
+          <button class="btn btn-primary" type="submit">Request a Free Call</button>
+          <p class="status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div id="contact-done" class="form-done" tabindex="-1" hidden>
+        <h2>Thanks — your message is on its way.</h2>
+        <p>You’ll hear back by email to set up the call.</p>
+      </div>
+    </div>
+  </section>
+  <FormScript />
+</Base>
+
+<style>
+  .wrap { padding-top: 56px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-start; }
+  .intro { flex: 1 1 380px; min-width: 0; }
+  h1 { margin-bottom: 20px; font-size: clamp(42px, 5.4vw, 60px); line-height: 1.05; letter-spacing: -0.02em; }
+  .big { margin-bottom: 16px; font-size: 19px; }
+  .muted { margin-bottom: 32px; color: var(--muted); }
+  .direct { border-top: 3px solid var(--orange); padding-top: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .formcol { flex: 1 1 520px; min-width: 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+</style>

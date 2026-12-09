@@ -1,0 +1,35 @@
+---
+// Progressive enhancement for forms marked data-ajax: posts JSON to the form's
+// action, then swaps in the success panel. Without JavaScript the form posts
+// normally and the API redirects back with ?sent=1.
+---
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-ajax]')) {
+    const done = document.getElementById(form.dataset.done!)!;
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const showDone = () => { form.hidden = true; done.hidden = false; done.focus(); };
+    if (new URLSearchParams(location.search).get('sent') === '1') showDone();
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      status.textContent = '';
+      status.classList.remove('error');
+      button.disabled = true;
+      const label = button.textContent;
+      button.textContent = 'Sending…';
+      try {
+        const data = Object.fromEntries(new FormData(form).entries());
+        const res = await fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(body.error || 'Something went wrong.');
+        showDone();
+      } catch (err) {
+        status.textContent = `${(err as Error).message} You can also email michael@frictionconsulting.com directly.`;
+        status.classList.add('error');
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+</script>
