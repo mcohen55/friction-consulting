@@ -1,0 +1,48 @@
+---
+// People / Product / Process Venn diagram, recreated from the original site's geometry.
+---
+<figure class="venn">
+  <svg viewBox="0 -10 440 340" role="img" aria-labelledby="venn-title venn-desc">
+    <title id="venn-title">People, Product, Process</title>
+    <desc id="venn-desc">Three overlapping circles labeled Product, People, and Process. Where all three overlap, highlighted in orange, the work gets better.</desc>
+    <defs>
+      <clipPath id="ring-product"><circle cx="155" cy="95" r="105" /></clipPath>
+      <clipPath id="ring-people"><circle cx="285" cy="95" r="105" /></clipPath>
+      <clipPath id="ring-process"><circle cx="220" cy="208" r="105" /></clipPath>
+    </defs>
+    <g clip-path="url(#ring-product)"><g clip-path="url(#ring-people)"><g clip-path="url(#ring-process)">
+      <rect x="0" y="-10" width="440" height="340" fill="#FF9800" />
+    </g></g></g>
+    <circle cx="155" cy="95" r="105" fill="none" stroke="#1A1A1B" stroke-opacity="0.3" />
+    <circle cx="285" cy="95" r="105" fill="none" stroke="#1A1A1B" stroke-opacity="0.3" />
+    <circle cx="220" cy="208" r="105" fill="none" stroke="#FF9800" stroke-width="2" />
+
+    <!-- Product: box -->
+    <g transform="translate(120 32)" fill="none" stroke="#55534E" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2 21 7v10l-9 5-9-5V7z" /><path d="M3 7l9 5 9-5M12 12v10" />
+    </g>
+    <text x="132" y="76" class="lbl">PRODUCT</text>
+
+    <!-- People: two figures -->
+    <g transform="translate(296 32)" fill="none" stroke="#55534E" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <circle cx="9" cy="8" r="3.5" /><path d="M2 21c0-4 3-7 7-7s7 3 7 7" /><circle cx="17" cy="6" r="2.8" /><path d="M18 13c3 .5 5 3 5 6.5" />
+    </g>
+    <text x="308" y="76" class="lbl">PEOPLE</text>
+
+    <!-- Process: connected steps -->
+    <g transform="translate(208 236)" fill="none" stroke="#FF9800" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+      <rect x="1" y="1" width="8" height="8" rx="1.5" /><rect x="15" y="15" width="8" height="8" rx="1.5" /><path d="M5 9v6a4 4 0 0 0 4 4h6" />
+    </g>
+    <text x="220" y="282" class="lbl">PROCESS</text>
+
+    <text x="220" y="131" class="center">Work</text>
+    <text x="220" y="146" class="center">Better</text>
+  </svg>
+</figure>
+
+<style>
+  .venn { margin: 0; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .lbl { font-family: var(--font-body); font-size: 11px; font-weight: 600; letter-spacing: 0.14em; fill: #55534E; text-anchor: middle; }
+  .center { font-family: var(--font-heading); font-size: 14px; font-weight: 600; fill: #1A1A1B; text-anchor: middle; }
+</style>
