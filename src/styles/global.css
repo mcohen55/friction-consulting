@@ -16,8 +16,8 @@
   --on-dark: #F9F7F2;
   --on-dark-2: #CFCAC0;
   --orange: #FF9800;
-  --link: #A84E00;
-  --link-hover: #7E3A00;
+  --link: #FF9800;
+  --link-hover: #FF9800;
   --band-ink: #3A2A10;
   --font-heading: 'Fraunces', Georgia, serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
@@ -44,7 +44,7 @@ p { margin: 0; }
 img { display: block; max-width: 100%; height: auto; }
 
 a { color: var(--link); text-underline-offset: 3px; }
-a:hover { color: var(--link-hover); }
+a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .dark :focus-visible, .band :focus-visible { outline-color: currentColor; }
 ::selection { background: #FFD699; color: var(--ink); }

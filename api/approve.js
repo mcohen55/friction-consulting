@@ -8,7 +8,7 @@ const page = (title, inner, status = 200) =>
 <style>body{margin:0;background:#F9F7F2;color:#1A1A1B;font:17px/1.6 Inter,system-ui,sans-serif}main{max-width:680px;margin:0 auto;padding:56px 24px}
 h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:34px;line-height:1.15;margin:0 0 16px}.card{background:#fff;border-top:3px solid #FF9800;padding:24px;margin:24px 0}
 .meta{color:#55534E;font-size:15px;margin:0 0 4px}button{min-height:52px;padding:0 28px;background:#1A1A1B;color:#F9F7F2;border:0;font:inherit;font-weight:600;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:2px solid #1A1A1B;outline-offset:3px}a{color:#A84E00}</style></head><body><main>${inner}</main></body></html>`,
+button:focus-visible,a:focus-visible{outline:2px solid #1A1A1B;outline-offset:3px}a{color:#FF9800}</style></head><body><main>${inner}</main></body></html>`,
     { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } },
   );
 

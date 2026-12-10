@@ -30,7 +30,7 @@ export async function POST(request) {
       html: emailShell(
         `<h1 style="font-family:Georgia,serif;font-size:22px;margin:0 0 18px">New free-call request</h1>` +
           row('Name', name) + row('Company', company) + row('Email', email) + row('Phone', phone) + row('What’s going on', topic) +
-          `<strong style="display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#A84E00;margin-top:16px">Message</strong>` +
+          `<strong style="display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#FF9800;margin-top:16px">Message</strong>` +
           paragraphs(message) +
           `<p style="margin:16px 0 0;font-size:14px;color:#55534E">Reply to this email to answer ${name.replace(/[<>]/g, '')} directly.</p>`,
       ),
