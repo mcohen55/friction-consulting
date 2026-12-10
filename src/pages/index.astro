@@ -15,7 +15,7 @@ const quotes = (await getCollection('recommendations')).sort((a, b) => b.data.da
     <div class="hero-text">
       <h1>Find the Friction. <span>Fix the Process.</span></h1>
       <p class="lede">{site.description}</p>
-      <p class="premise">You have the people.<br />You have the product.<br /><strong>Let’s fix the process.</strong></p>
+      <p class="premise">You have the <span class="u">people</span>.<br />You have the <span class="u">product</span>.<br /><strong>Let’s fix the <span class="swash">process<svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 21.5 C 8 20.28, 22 16.22, 40 11.8 C 60 7, 82 3.42, 100 2 C 84 0.84, 62 3.22, 42 7.02 C 26 10.26, 12 14.72, 0 21.5 Z" fill="currentColor" /></svg></span>.</strong></p>
       <div class="actions">
         <a class="btn btn-primary" href="/contact">Book a Free 30-Minute Call</a>
         <a class="btn btn-secondary" href="/case-studies">See the Case Studies</a>
@@ -88,8 +88,11 @@ const quotes = (await getCollection('recommendations')).sort((a, b) => b.data.da
   .hero { padding-top: 72px; padding-bottom: 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 64px; }
   .hero-text { flex: 1 1 560px; min-width: 0; }
   .hero-art { flex: 0 1 420px; min-width: 260px; margin: 0 auto; }
-  .premise { margin-bottom: 36px; font-family: var(--font-heading); font-size: 22px; line-height: 1.45; }
+  .premise { margin-bottom: 28px; padding-bottom: 14px; font-family: var(--font-heading); font-size: 22px; line-height: 1.45; }
   .premise strong { font-weight: 600; color: var(--orange); }
+  .premise .u { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+  .swash { position: relative; display: inline-block; }
+  .swash svg { position: absolute; left: -5%; top: calc(100% - 9px); width: 112%; height: 24px; overflow: visible; pointer-events: none; }
   h1 { max-width: 980px; margin-bottom: 28px; font-size: clamp(44px, 6.4vw, 72px); line-height: 1.04; letter-spacing: -0.02em; }
   h1 span { color: var(--link); }
   .lede { max-width: 660px; margin-bottom: 24px; font-size: 20px; color: var(--muted); }
